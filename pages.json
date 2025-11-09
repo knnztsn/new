@@ -1,0 +1,11 @@
+{
+    "about": {
+        "title": "About Us",
+        "content": "This is the about us page. You can edit this content from the admin panel."
+    },
+    "contact": {
+        "title": "Contact Us",
+        "content": "This is the contact page. You can edit this content from the admin panel.",
+        "mapEmbed": ""
+    }
+}

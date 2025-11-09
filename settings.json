@@ -4,5 +4,9 @@
         "youtube": "https://youtube.com",
         "linkedin": "https://linkedin.com",
         "instagram": "https://instagram.com"
+    },
+    "contactInfo": {
+        "email": "info@example.com",
+        "whatsapp": "1234567890"
     }
 }

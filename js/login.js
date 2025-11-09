@@ -14,7 +14,9 @@ document.getElementById('login-form').addEventListener('submit', async (event) =
         });
 
         if (response.ok) {
-            window.location.href = '/admin.html';
+            setTimeout(() => {
+                window.location.href = '/admin.html';
+            }, 500);
         } else {
             alert('Invalid credentials');
         }

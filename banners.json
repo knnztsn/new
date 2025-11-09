@@ -1,0 +1,32 @@
+{
+    "mainBanners": [
+        {
+            "id": "1",
+            "image": "https://via.placeholder.com/1200x400/3abaa1/FFFFFF?text=Main+Banner+1",
+            "title": "Stylish Furniture Collection",
+            "description": "Discover our new collection of modern and minimalist furniture.",
+            "link": "#"
+        },
+        {
+            "id": "2",
+            "image": "https://via.placeholder.com/1200x400/3abaa1/FFFFFF?text=Main+Banner+2",
+            "title": "Exclusive Home Decor",
+            "description": "Find unique decor items to elevate your living space.",
+            "link": "#"
+        }
+    ],
+    "adBanners": [
+        {
+            "id": "1",
+            "image": "https://via.placeholder.com/600x400/3abaa1/FFFFFF?text=Ad+Banner+1",
+            "title": "Modern & Stylish",
+            "text": "Explore our curated selection of modern and stylish products."
+        },
+        {
+            "id": "2",
+            "image": "https://via.placeholder.com/600x400/3abaa1/FFFFFF?text=Ad+Banner+2",
+            "title": "Creative & Unique",
+            "text": "Innovative designs that bring a fresh perspective to your home."
+        }
+    ]
+}

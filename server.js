@@ -39,9 +39,15 @@ app.post('/api/login', (req, res) => {
 
     if (user) {
         req.session.user = user;
-        return res.redirect('/admin.html');
+        req.session.save((err) => {
+            if (err) {
+                return res.status(500).send('Session save error');
+            }
+            res.status(200).json({ message: 'Login successful' });
+        });
+    } else {
+        res.status(401).send('Invalid credentials');
     }
-    res.status(401).send('Invalid credentials');
 });
 
 // Serve admin page only if authenticated
@@ -96,6 +102,10 @@ app.get('/api/settings', (req, res) => {
     res.json(readData('settings'));
 });
 
+app.get('/api/banners', (req, res) => {
+    res.json(readData('banners'));
+});
+
 // --- API POST Endpoints ---
 app.post('/api/products', checkAuth, upload.single('image'), (req, res) => {
     try {
@@ -104,7 +114,7 @@ app.post('/api/products', checkAuth, upload.single('image'), (req, res) => {
             id: uuidv4(),
             name: req.body.name,
             code: req.body.code,
-            image: `/uploads/${req.file.filename}`,
+            image: req.file ? `/uploads/${req.file.filename}` : 'https://via.placeholder.com/300x300/3abaa1/FFFFFF?text=Product',
             description: req.body.description,
             colors: req.body.colors.split(',').map(color => color.trim()),
         };
@@ -185,12 +195,149 @@ app.put('/api/products/:id', checkAuth, upload.single('image'), (req, res) => {
 
 app.put('/api/settings', checkAuth, (req, res) => {
     try {
-        const settings = readData('settings');
-        settings.socialLinks = req.body;
-        writeData('settings', settings);
+        writeData('settings', req.body);
         res.status(200).json({ message: 'Settings updated successfully' });
     } catch (error) {
         res.status(500).json({ message: 'Error updating settings', error: error.message });
+    }
+});
+
+app.post('/api/banners/main', checkAuth, upload.single('image'), (req, res) => {
+    try {
+        const banners = readData('banners');
+        const newBanner = {
+            id: uuidv4(),
+            image: `/uploads/${req.file.filename}`,
+            ...req.body
+        };
+        banners.mainBanners.push(newBanner);
+        writeData('banners', banners);
+        res.status(201).json({ message: 'Main banner added successfully', banner: newBanner });
+    } catch (error) {
+        res.status(500).json({ message: 'Error adding main banner', error: error.message });
+    }
+});
+
+app.post('/api/banners/ad', checkAuth, upload.single('image'), (req, res) => {
+    try {
+        const banners = readData('banners');
+        const newBanner = {
+            id: uuidv4(),
+            image: `/uploads/${req.file.filename}`,
+            ...req.body
+        };
+        banners.adBanners.push(newBanner);
+        writeData('banners', banners);
+        res.status(201).json({ message: 'Ad banner added successfully', banner: newBanner });
+    } catch (error) {
+        res.status(500).json({ message: 'Error adding ad banner', error: error.message });
+    }
+});
+
+app.delete('/api/banners/main/:id', checkAuth, (req, res) => {
+    try {
+        const banners = readData('banners');
+        banners.mainBanners = banners.mainBanners.filter(b => b.id !== req.params.id);
+        writeData('banners', banners);
+        res.status(200).json({ message: 'Main banner deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting main banner', error: error.message });
+    }
+});
+
+app.delete('/api/banners/ad/:id', checkAuth, (req, res) => {
+    try {
+        const banners = readData('banners');
+        banners.adBanners = banners.adBanners.filter(b => b.id !== req.params.id);
+        writeData('banners', banners);
+        res.status(200).json({ message: 'Ad banner deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting ad banner', error: error.message });
+    }
+});
+
+app.post('/api/categories', checkAuth, (req, res) => {
+    try {
+        const categories = readData('categories');
+        const newCategory = {
+            id: uuidv4(),
+            name: req.body.name,
+            parent: req.body.parent || null
+        };
+        categories.push(newCategory);
+        writeData('categories', categories);
+        res.status(201).json({ message: 'Category added successfully', category: newCategory });
+    } catch (error) {
+        res.status(500).json({ message: 'Error adding category', error: error.message });
+    }
+});
+
+app.put('/api/categories/:id', checkAuth, (req, res) => {
+    try {
+        const categories = readData('categories');
+        const category = categories.find(c => c.id === req.params.id);
+        if (category) {
+            category.name = req.body.name;
+            category.parent = req.body.parent || null;
+            writeData('categories', categories);
+            res.status(200).json({ message: 'Category updated successfully', category });
+        } else {
+            res.status(404).json({ message: 'Category not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Error updating category', error: error.message });
+    }
+});
+
+app.delete('/api/categories/:id', checkAuth, (req, res) => {
+    try {
+        let categories = readData('categories');
+        categories = categories.filter(c => c.id !== req.params.id);
+        writeData('categories', categories);
+        res.status(200).json({ message: 'Category deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting category', error: error.message });
+    }
+});
+
+app.post('/api/blog', checkAuth, upload.single('image'), (req, res) => {
+    try {
+        const blogPosts = readData('blog');
+        const newPost = {
+            id: uuidv4(),
+            image: `/uploads/${req.file.filename}`,
+            url: `blog-post.html?id=${uuidv4()}`,
+            ...req.body
+        };
+        blogPosts.push(newPost);
+        writeData('blog', blogPosts);
+        res.status(201).json({ message: 'Blog post added successfully', post: newPost });
+    } catch (error) {
+        res.status(500).json({ message: 'Error adding blog post', error: error.message });
+    }
+});
+
+app.delete('/api/blog/:id', checkAuth, (req, res) => {
+    try {
+        let blogPosts = readData('blog');
+        blogPosts = blogPosts.filter(p => p.id !== req.params.id);
+        writeData('blog', blogPosts);
+        res.status(200).json({ message: 'Blog post deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting blog post', error: error.message });
+    }
+});
+
+app.get('/api/pages', (req, res) => {
+    res.json(readData('pages'));
+});
+
+app.put('/api/pages', checkAuth, (req, res) => {
+    try {
+        writeData('pages', req.body);
+        res.status(200).json({ message: 'Pages updated successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error updating pages', error: error.message });
     }
 });
 

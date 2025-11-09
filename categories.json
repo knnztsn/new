@@ -1,6 +1,22 @@
 [
-    { "id": "new", "name": "Yeni Ürünler" },
-    { "id": "concept", "name": "Konsept Ürünler" },
-    { "id": "popular", "name": "İlgi Çekenler" },
-    { "id": "all", "name": "Tümünü Gör" }
+    {
+        "id": "new-arrivals",
+        "name": "Yeni Ürünler",
+        "parent": null
+    },
+    {
+        "id": "concept",
+        "name": "Konsept Ürünler",
+        "parent": null
+    },
+    {
+        "id": "popular",
+        "name": "İlgi Çekenler",
+        "parent": null
+    },
+    {
+        "id": "all-products",
+        "name": "Tümünü Gör",
+        "parent": null
+    }
 ]

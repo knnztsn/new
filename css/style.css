@@ -149,6 +149,110 @@ nav {
     color: var(--white-color);
 }
 
+/* --- Main Banner --- */
+.main-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.banner-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    display: block;
+}
+
+.banner-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    max-width: 40%;
+}
+
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.slider-controls button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 24px;
+    transition: background-color 0.3s;
+}
+
+/* --- Ad Banner --- */
+.ad-banner {
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.ad-slide {
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.ad-image {
+    flex: 1;
+}
+
+.ad-image img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.ad-text {
+    flex: 1;
+}
+
+.ad-slider-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.ad-slider-controls button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+}
+
 /* --- Product Grid --- */
 .products {
     padding: 60px 0;

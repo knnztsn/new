@@ -81,8 +81,19 @@
             <button type="submit" class="btn-submit">Add Product</button>
         </form>
 
-        <h2>Manage Footer Links</h2>
-        <form id="footerLinksForm">
+        <h2>General Settings</h2>
+        <form id="settingsForm">
+            <h3>Contact Information</h3>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="whatsapp">WhatsApp Number</label>
+                <input type="text" id="whatsapp" name="whatsapp" required>
+            </div>
+
+            <h3>Social Media Links</h3>
             <div class="form-group">
                 <label for="twitter">Twitter URL</label>
                 <input type="url" id="twitter" name="twitter" required>
@@ -99,7 +110,84 @@
                 <label for="instagram">Instagram URL</label>
                 <input type="url" id="instagram" name="instagram" required>
             </div>
-            <button type="submit" class="btn-submit">Update Footer Links</button>
+            <button type="submit" class="btn-submit">Update Settings</button>
+        </form>
+
+        <h2>Manage Banners</h2>
+        <div id="mainBannersList">
+            <h3>Main Banners</h3>
+            <!-- Main banners will be listed here -->
+        </div>
+        <form id="addMainBannerForm">
+            <input type="file" name="image" required>
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="description" placeholder="Description" required>
+            <input type="text" name="link" placeholder="Link URL" required>
+            <button type="submit" class="btn-submit">Add Main Banner</button>
+        </form>
+
+        <div id="adBannersList">
+            <h3>Ad Banners</h3>
+            <!-- Ad banners will be listed here -->
+        </div>
+        <form id="addAdBannerForm">
+            <input type="file" name="image" required>
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="text" placeholder="Text" required>
+            <button type="submit" class="btn-submit">Add Ad Banner</button>
+        </form>
+
+        <h2>Manage Categories</h2>
+        <div id="categoriesList">
+            <!-- Categories will be listed here -->
+        </div>
+        <form id="addCategoryForm">
+            <input type="text" name="name" placeholder="Category Name" required>
+            <select name="parent">
+                <option value="">None (Main Category)</option>
+                <!-- Main categories will be populated here -->
+            </select>
+            <button type="submit" class="btn-submit">Add Category</button>
+        </form>
+
+        <h2>Manage Blog Posts</h2>
+        <div id="blogPostsList">
+            <!-- Blog posts will be listed here -->
+        </div>
+        <form id="addBlogPostForm">
+            <input type="text" name="title" placeholder="Post Title" required>
+            <input type="file" name="image" required>
+            <textarea name="excerpt" placeholder="Excerpt" required></textarea>
+            <textarea name="content" placeholder="Full Content" required></textarea>
+            <button type="submit" class="btn-submit">Add Blog Post</button>
+        </form>
+
+        <h2>Manage Pages</h2>
+        <form id="pagesForm">
+            <h3>About Us Page</h3>
+            <div class="form-group">
+                <label for="aboutTitle">Title</label>
+                <input type="text" id="aboutTitle" name="aboutTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="aboutContent">Content</label>
+                <textarea id="aboutContent" name="aboutContent" rows="6" required></textarea>
+            </div>
+
+            <h3>Contact Us Page</h3>
+            <div class="form-group">
+                <label for="contactTitle">Title</label>
+                <input type="text" id="contactTitle" name="contactTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="contactContent">Content</label>
+                <textarea id="contactContent" name="contactContent" rows="6" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="mapEmbed">Map Embed Code</label>
+                <textarea id="mapEmbed" name="mapEmbed" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Update Pages</button>
         </form>
     </div>
 

@@ -44,10 +44,11 @@ document.addEventListener('DOMContentLoaded', function () {
         productDetailContainer.innerHTML = productHtml;
     }
 
-    // Load social media links
+    // Load settings
     fetch('/api/settings')
         .then(response => response.json())
         .then(settings => {
+            // Social media links
             const socialIcons = document.getElementById('social-icons');
             const socialLinks = settings.socialLinks;
             socialIcons.innerHTML = `
@@ -55,6 +56,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 <li><a href="${socialLinks.youtube}" target="_blank"><i class="fab fa-youtube"></i></a></li>
                 <li><a href="${socialLinks.linkedin}" target="_blank"><i class="fab fa-linkedin"></i></a></li>
                 <li><a href="${socialLinks.instagram}" target="_blank"><i class="fab fa-instagram"></i></a></li>
+            `;
+
+            // Contact info
+            const contactInfo = document.querySelector('.contact-info');
+            contactInfo.innerHTML = `
+                <a href="mailto:${settings.contactInfo.email}">${settings.contactInfo.email}</a>
+                <a href="https://wa.me/${settings.contactInfo.whatsapp}">WhatsApp</a>
             `;
         });
 });
