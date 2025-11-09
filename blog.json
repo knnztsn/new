@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "title": "Blog Post 1: The Art of Modern Design",
+        "image": "https://via.placeholder.com/400x250/E6E6FA/000000?text=Blog+Post+1",
+        "excerpt": "A deep dive into the principles of modern design and how they can be applied to your projects.",
+        "url": "blog-post-1.html"
+    },
+    {
+        "id": 2,
+        "title": "Blog Post 2: Typography in Web Design",
+        "image": "https://via.placeholder.com/400x250/E6E6FA/000000?text=Blog+Post+2",
+        "excerpt": "Learn how to use typography to create beautiful and readable websites.",
+        "url": "blog-post-2.html"
+    },
+    {
+        "id": 3,
+        "title": "Blog Post 3: The Power of Color",
+        "image": "https://via.placeholder.com/400x250/E6E6FA/000000?text=Blog+Post+3",
+        "excerpt": "An exploration of color theory and its impact on user experience.",
+        "url": "blog-post-3.html"
+    }
+]

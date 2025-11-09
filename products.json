@@ -1,0 +1,56 @@
+[
+    {
+        "id": "1",
+        "name": "Modern Armchair",
+        "code": "P001",
+        "image": "https://via.placeholder.com/300x300/F5F5F5/000000?text=Armchair",
+        "category": ["New Arrivals", "All Products"],
+        "description": "This modern armchair is a perfect blend of style and comfort. Upholstered in a high-quality fabric, it features a sturdy wooden frame and plush cushioning.",
+        "colors": ["#ff0000", "#0000ff", "#008000"]
+    },
+    {
+        "id": "2",
+        "name": "Sleek Coffee Table",
+        "code": "P002",
+        "image": "https://via.placeholder.com/300x300/F5F5F5/000000?text=Coffee+Table",
+        "category": ["New Arrivals", "All Products"],
+        "description": "A sleek and minimalist coffee table with a durable tempered glass top and a sturdy metal frame. Perfect for any modern living room.",
+        "colors": ["#000000", "#ffffff"]
+    },
+    {
+        "id": "3",
+        "name": "Concept Bookshelf",
+        "code": "P003",
+        "image": "https://via.placeholder.com/300x300/F5F5F5/000000?text=Bookshelf",
+        "category": ["Concept", "All Products"],
+        "description": "This unique concept bookshelf features an asymmetrical design and is made from reclaimed wood. A true statement piece for any room.",
+        "colors": ["#8B4513"]
+    },
+    {
+        "id": "4",
+        "name": "Designer Pendant Lamp",
+        "code": "P004",
+        "image": "https://via.placeholder.com/300x300/F5F5F5/000000?text=Pendant+Lamp",
+        "category": ["Concept", "All Products"],
+        "description": "A designer pendant lamp with a striking geometric design. It provides a warm, ambient light and is perfect for dining areas or entryways.",
+        "colors": ["#FFD700", "#C0C0C0"]
+    },
+    {
+        "id": "5",
+        "name": "Popular Sofa",
+        "code": "P005",
+        "image": "https://via.placeholder.com/300x300/F5F5F5/000000?text=Sofa",
+        "category": ["Popular", "All Products"],
+        "description": "Our most popular sofa, featuring a timeless design, comfortable seating, and a wide range of fabric options. Built to last for years to come.",
+        "colors": ["#808080", "#A9A9A9", "#696969"]
+    },
+    {
+        "id": "6",
+        "name": "Minimalist Desk",
+        "code": "P006",
+        "image": "https://via.placeholder.com/300x300/F5F5F5/000000?text=Desk",
+        "category": ["Popular", "All Products"],
+        "description": "A minimalist desk with a clean design, perfect for a home office or study. It features a spacious work surface and a discreet cable management system.",
+        "colors": ["#FFFFFF", "#F5F5DC"]
+    }
+]

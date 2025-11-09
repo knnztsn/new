@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <h2>Manage Products</h2>
+
+        <div id="productList">
+            <h3>Existing Products</h3>
+            <!-- Products will be listed here -->
+        </div>
+
+        <div id="editProductContainer" style="display:none;">
+            <h2>Edit Product</h2>
+            <form id="editProductForm" enctype="multipart/form-data">
+                <input type="hidden" id="edit-id" name="id">
+                <div class="form-group">
+                    <label for="edit-name">Product Name</label>
+                    <input type="text" id="edit-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-code">Product Code</label>
+                    <input type="text" id="edit-code" name="code" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-category">Category</label>
+                    <select id="edit-category" name="category" multiple required>
+                        <!-- Categories will be loaded here dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-colors">Colors (comma-separated hex codes)</label>
+                    <input type="text" id="edit-colors" name="colors" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-image">Product Image (optional)</label>
+                    <input type="file" id="edit-image" name="image" accept="image/*">
+                </div>
+                <button type="submit" class="btn-submit">Update Product</button>
+                <button type="button" id="cancelEdit" class="btn-cancel">Cancel</button>
+            </form>
+        </div>
+
+        <h2>Add New Product</h2>
+        <form id="addProductForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Product Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="code">Product Code</label>
+                <input type="text" id="code" name="code" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" multiple required>
+                    <!-- Categories will be loaded here dynamically -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="colors">Colors (comma-separated hex codes)</label>
+                <input type="text" id="colors" name="colors" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Product Image</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn-submit">Add Product</button>
+        </form>
+
+        <h2>Manage Footer Links</h2>
+        <form id="footerLinksForm">
+            <div class="form-group">
+                <label for="twitter">Twitter URL</label>
+                <input type="url" id="twitter" name="twitter" required>
+            </div>
+            <div class="form-group">
+                <label for="youtube">YouTube URL</label>
+                <input type="url" id="youtube" name="youtube" required>
+            </div>
+            <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label>
+                <input type="url" id="linkedin" name="linkedin" required>
+            </div>
+            <div class="form-group">
+                <label for="instagram">Instagram URL</label>
+                <input type="url" id="instagram" name="instagram" required>
+            </div>
+            <button type="submit" class="btn-submit">Update Footer Links</button>
+        </form>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

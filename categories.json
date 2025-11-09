@@ -1,0 +1,6 @@
+[
+    { "id": "new", "name": "Yeni Ürünler" },
+    { "id": "concept", "name": "Konsept Ürünler" },
+    { "id": "popular", "name": "İlgi Çekenler" },
+    { "id": "all", "name": "Tümünü Gör" }
+]

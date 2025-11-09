@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLogo - Modern and Stylish Products</title>
+    <meta name="description" content="Discover a wide range of modern and stylish products. High-quality items for every taste.">
+    <meta name="keywords" content="modern products, stylish furniture, concept items, new arrivals">
+    <meta name="author" content="MyLogo">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="MyLogo - Modern and Stylish Products">
+    <meta property="og:description" content="Discover a wide range of modern and stylish products. High-quality items for every taste.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/4682B4/FFFFFF?text=MyLogo+Products">
+    <meta property="og:url" content="http://www.example.com">
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MyLogo - Modern and Stylish Products">
+    <meta name="twitter:description" content="Discover a wide range of modern and stylish products. High-quality items for every taste.">
+    <meta name="twitter:image" content="https://via.placeholder.com/1200x630/4682B4/FFFFFF?text=MyLogo+Products">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">MyLogo</a>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button id="search-button">Search</button>
+            </div>
+            <div class="contact-info">
+                <a href="mailto:info@example.com">info@example.com</a>
+                <a href="https://wa.me/1234567890">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-links" id="nav-links">
+                <!-- Dynamic categories will be loaded here -->
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="main-banner">
+            <div class="banner-slider">
+                <div class="slide">
+                    <img src="https://via.placeholder.com/1200x400/87CEEB/FFFFFF?text=Banner+1" alt="Banner 1">
+                    <div class="banner-caption">
+                        <h2>Banner 1 Title</h2>
+                        <p>Banner 1 description.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://via.placeholder.com/1200x400/4682B4/FFFFFF?text=Banner+2" alt="Banner 2">
+                    <div class="banner-caption">
+                        <h2>Banner 2 Title</h2>
+                        <p>Banner 2 description.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="ad-banner container">
+            <div class="ad-slider">
+                <div class="ad-slide">
+                    <div class="ad-image">
+                        <img src="https://via.placeholder.com/600x400/FFD700/000000?text=Ad+Image+1" alt="Ad 1">
+                    </div>
+                    <div class="ad-text">
+                        <h3>Modern & Stylish</h3>
+                        <h2>Ad Title 1</h2>
+                        <p>This is a modern and stylish paragraph for the first ad. The typography is designed to be elegant.</p>
+                    </div>
+                </div>
+                <div class="ad-slide">
+                    <div class="ad-image">
+                        <img src="https://via.placeholder.com/600x400/ADD8E6/000000?text=Ad+Image+2" alt="Ad 2">
+                    </div>
+                    <div class="ad-text">
+                        <h3>Creative & Unique</h3>
+                        <h2>Ad Title 2</h2>
+                        <p>This is a creative and unique paragraph for the second ad. The typography is designed to be eye-catching.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ad-slider-controls">
+                <button class="ad-prev">&#10094;</button>
+                <button class="ad-next">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="products container">
+            <div class="product-tabs">
+                <button class="tab-link active" data-tab="new">Yeni Ürünler</button>
+                <button class="tab-link" data-tab="concept">Konsept Ürünler</button>
+                <button class="tab-link" data-tab="popular">İlgi Çekenler</button>
+                <button class="tab-link" data-tab="all">Tümünü Gör</button>
+            </div>
+
+            <div class="product-grid active" id="new">
+                <!-- Product Cards -->
+            </div>
+            <div class="product-grid" id="concept">
+                <!-- Product Cards -->
+            </div>
+            <div class="product-grid" id="popular">
+                <!-- Product Cards -->
+            </div>
+            <div class="product-grid" id="all">
+                <!-- Product Cards -->
+            </div>
+        </section>
+
+        <section class="catalogs container">
+            <div class="catalog-card">
+                <a href="#">
+                    <img src="https://via.placeholder.com/400x300/CCCCCC/FFFFFF?text=Catalog+1" alt="Catalog 1">
+                    <span>Download Catalog 1</span>
+                </a>
+            </div>
+            <div class="catalog-card">
+                <a href="#">
+                    <img src="https://via.placeholder.com/400x300/CCCCCC/FFFFFF?text=Catalog+2" alt="Catalog 2">
+                    <span>Download Catalog 2</span>
+                </a>
+            </div>
+            <div class="catalog-card">
+                <a href="#">
+                    <img src="https://via.placeholder.com/400x300/CCCCCC/FFFFFF?text=Catalog+3" alt="Catalog 3">
+                    <span>Download Catalog 3</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="blog container">
+            <h2>From Our Blog</h2>
+            <div class="blog-grid">
+                <!-- Blog posts will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <ul class="social-icons" id="social-icons">
+                <!-- Social icons will be loaded here -->
+            </ul>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MyLogo. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
