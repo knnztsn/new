@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <h2>Manage Products</h2>
+
+        <div id="productList">
+            <h3>Existing Products</h3>
+            <!-- Products will be listed here -->
+        </div>
+
+        <div id="editProductContainer" style="display:none;">
+            <h2>Edit Product</h2>
+            <form id="editProductForm" enctype="multipart/form-data">
+                <input type="hidden" id="edit-id" name="id">
+                <div class="form-group">
+                    <label for="edit-name">Product Name</label>
+                    <input type="text" id="edit-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-code">Product Code</label>
+                    <input type="text" id="edit-code" name="code" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-category">Category</label>
+                    <select id="edit-category" name="category" multiple required>
+                        <!-- Categories will be loaded here dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-colors">Colors (comma-separated hex codes)</label>
+                    <input type="text" id="edit-colors" name="colors" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-image">Product Image (optional)</label>
+                    <input type="file" id="edit-image" name="image" accept="image/*">
+                </div>
+                <button type="submit" class="btn-submit">Update Product</button>
+                <button type="button" id="cancelEdit" class="btn-cancel">Cancel</button>
+            </form>
+        </div>
+
+        <h2>Add New Product</h2>
+        <form id="addProductForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Product Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="code">Product Code</label>
+                <input type="text" id="code" name="code" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" multiple required>
+                    <!-- Categories will be loaded here dynamically -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="colors">Colors (comma-separated hex codes)</label>
+                <input type="text" id="colors" name="colors" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Product Image</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn-submit">Add Product</button>
+        </form>
+
+        <h2>General Settings</h2>
+        <form id="settingsForm">
+            <h3>Contact Information</h3>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="whatsapp">WhatsApp Number</label>
+                <input type="text" id="whatsapp" name="whatsapp" required>
+            </div>
+
+            <h3>Social Media Links</h3>
+            <div class="form-group">
+                <label for="twitter">Twitter URL</label>
+                <input type="url" id="twitter" name="twitter" required>
+            </div>
+            <div class="form-group">
+                <label for="youtube">YouTube URL</label>
+                <input type="url" id="youtube" name="youtube" required>
+            </div>
+            <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label>
+                <input type="url" id="linkedin" name="linkedin" required>
+            </div>
+            <div class="form-group">
+                <label for="instagram">Instagram URL</label>
+                <input type="url" id="instagram" name="instagram" required>
+            </div>
+            <button type="submit" class="btn-submit">Update Settings</button>
+        </form>
+
+        <h2>Manage Banners</h2>
+        <div id="mainBannersList">
+            <h3>Main Banners</h3>
+            <!-- Main banners will be listed here -->
+        </div>
+        <form id="addMainBannerForm">
+            <input type="file" name="image" required>
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="description" placeholder="Description" required>
+            <input type="text" name="link" placeholder="Link URL" required>
+            <button type="submit" class="btn-submit">Add Main Banner</button>
+        </form>
+
+        <div id="adBannersList">
+            <h3>Ad Banners</h3>
+            <!-- Ad banners will be listed here -->
+        </div>
+        <form id="addAdBannerForm">
+            <input type="file" name="image" required>
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="text" placeholder="Text" required>
+            <button type="submit" class="btn-submit">Add Ad Banner</button>
+        </form>
+
+        <h2>Manage Categories</h2>
+        <div id="categoriesList">
+            <!-- Categories will be listed here -->
+        </div>
+        <form id="addCategoryForm">
+            <input type="text" name="name" placeholder="Category Name" required>
+            <select name="parent">
+                <option value="">None (Main Category)</option>
+                <!-- Main categories will be populated here -->
+            </select>
+            <button type="submit" class="btn-submit">Add Category</button>
+        </form>
+
+        <h2>Manage Blog Posts</h2>
+        <div id="blogPostsList">
+            <!-- Blog posts will be listed here -->
+        </div>
+        <form id="addBlogPostForm">
+            <input type="text" name="title" placeholder="Post Title" required>
+            <input type="file" name="image" required>
+            <textarea name="excerpt" placeholder="Excerpt" required></textarea>
+            <textarea name="content" placeholder="Full Content" required></textarea>
+            <button type="submit" class="btn-submit">Add Blog Post</button>
+        </form>
+
+        <h2>Manage Pages</h2>
+        <form id="pagesForm">
+            <h3>About Us Page</h3>
+            <div class="form-group">
+                <label for="aboutTitle">Title</label>
+                <input type="text" id="aboutTitle" name="aboutTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="aboutContent">Content</label>
+                <textarea id="aboutContent" name="aboutContent" rows="6" required></textarea>
+            </div>
+
+            <h3>Contact Us Page</h3>
+            <div class="form-group">
+                <label for="contactTitle">Title</label>
+                <input type="text" id="contactTitle" name="contactTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="contactContent">Content</label>
+                <textarea id="contactContent" name="contactContent" rows="6" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="mapEmbed">Map Embed Code</label>
+                <textarea id="mapEmbed" name="mapEmbed" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Update Pages</button>
+        </form>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
